@@ -1,0 +1,285 @@
+@include font-face(Qanelas, "./assets/fonts/Qanelas-Light", 200, normal);
+@include font-face(Qanelas, "./assets/fonts/Qanelas-Bold", bold, normal);
+@include font-face(Qanelas, "./assets/fonts/Qanelas-MediumItalic", medium, italic);
+
+%font1, .font1{
+font-family: 'Qanelas', sans-serif;
+font-weight: 200;
+}
+%font2,.font2{
+font-family: 'Qanelas', sans-serif;
+ font-weight: bold;
+}
+%font3,.font3{
+  font-family: 'Qanelas', sans-serif;
+   font-weight: normal;
+     font-style: italic;
+}
+
+
+span[class*="ion-"], %ion {
+
+  &:before {
+    display: inline-block;
+    font-family: "Ionicons" !important;
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    text-rendering: auto;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+%ionafter{
+  &:after {
+    display: inline-block;
+    font-family: "Ionicons";
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    text-rendering: auto;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@function PxToRem($size) {
+  $remSize: $size / 16;
+  @return #{$remSize}rem;
+}
+// retourne une valeur en px
+// --------------------------------------------------
+@function px($target-px) {
+  @return $target-px * 1px;
+}
+@function pt($target-px) {
+  @return ($target-px * 0.75) * 1pt;
+}
+/* ------------------------------------------
+   FONT SIZE
+------------------------------------------ */
+@mixin fs($size:14){
+  font-size:px($size);
+  font-size:pt($size);
+  font-size: PxToRem($size);
+}
+/* ------------------------------------------
+   Media queries MIXIN
+------------------------------------------ */
+@mixin b($min,$max){
+  @media (min-width: px($min)) and (max-width:  px($max)) {
+    @content;
+  }
+}
+@mixin m($min){
+  @media (max-width: px($min)){
+    @content;
+  }
+}
+@mixin p($max){
+  @media (min-width:  px($max)){
+    @content;
+  }
+}
+
+
+
+
+// MIXINS
+// --------------------------------------------------
+// < 480
+@mixin smartphone {
+  @media (max-width: #{$smartphone-width - 1px}) {
+    @content;
+  }
+}
+// <768
+@mixin tabportrait {
+  @media (max-width: #{$tabportrait-width }) {
+    @content;
+  }
+}
+// > 768
+@mixin sup-tabportrait {
+  @media (min-width: #{$tabportrait-width }) {
+    @content;
+  }
+}
+// > 480
+@mixin sup-smartphone {
+  @media (min-width: #{$smartphone-width }) {
+    @content;
+  }
+}
+// 480 < X < 960
+@mixin tablet {
+  @media (min-width: #{$smartphone-width}) and (max-width: #{$tablet-width - 1px}) {
+    @content;
+  }
+}
+// < 960
+@mixin mobitab {
+  @media (max-width: #{$tablet-width }) {
+    @content;
+  }
+}
+// > 960
+@mixin desktop {
+  @media (min-width: #{$tablet-width + 1px}) {
+    @content;
+  }
+}
+// 960 < X < 1280
+@mixin smalldesktop {
+  @media (min-width: #{$tablet-width}) and (max-width: #{$desktop-width - 1px}) {
+    @content;
+  }
+}
+// > 1280
+@mixin inf-xldesktop {
+  @media (max-width: #{$desktop-width}) {
+    @content;
+  }
+}
+// > 1280
+@mixin xldesktop {
+  @media (min-width: #{$desktop-width}) {
+    @content;
+  }
+}
+// > 1400
+@mixin xxldesktop {
+  @media (min-width: #{$desktop-xl-width - 1px}) {
+    @content;
+  }
+}
+@mixin inf-xxldesktop {
+  @media (max-width: #{$desktop-xl-width}) {
+    @content;
+  }
+}
+//
+
+
+
+@mixin transition($transition...) {
+    -moz-transition:    $transition;
+    -o-transition:      $transition;
+    -webkit-transition: $transition;
+    transition:         $transition;
+}
+@mixin transition-property($property...) {
+    -moz-transition-property:    $property;
+    -o-transition-property:      $property;
+    -webkit-transition-property: $property;
+    transition-property:         $property;
+}
+@mixin transition-duration($duration...) {
+    -moz-transition-property:    $duration;
+    -o-transition-property:      $duration;
+    -webkit-transition-property: $duration;
+    transition-property:         $duration;
+}
+@mixin transition-timing-function($timing...) {
+    -moz-transition-timing-function:    $timing;
+    -o-transition-timing-function:      $timing;
+    -webkit-transition-timing-function: $timing;
+    transition-timing-function:         $timing;
+}
+@mixin transition-delay($delay...) {
+    -moz-transition-delay:    $delay;
+    -o-transition-delay:      $delay;
+    -webkit-transition-delay: $delay;
+    transition-delay:         $delay;
+}
+// LAYOUT ROW
+//---------------------------------------------------
+// <480
+$grid-sizes:  12;
+
+$iteration : 1 ;
+@include sup-smartphone {
+     @while $iteration <= $grid-sizes {
+    .xs-#{$iteration} {
+        width:  percentage($iteration/$grid-sizes);
+      }
+    $iteration: $iteration + 1;
+  }
+}
+// >480
+$iteration : 1 ;
+@include smartphone {
+     @while $iteration <= $grid-sizes {
+    .sm-#{$iteration} {
+        width:  percentage($iteration/$grid-sizes);
+      }
+    $iteration: $iteration + 1;
+  }
+}
+
+// >960
+$iteration : 1 ;
+@include desktop{
+     @while $iteration <= $grid-sizes {
+    .md-#{$iteration} {
+        width:  percentage($iteration/$grid-sizes);
+      }
+    $iteration: $iteration + 1;
+  }
+}
+// 960> X >1200
+$iteration : 1 ;
+@include smalldesktop{
+     @while $iteration <= $grid-sizes {
+    .lg-#{$iteration} {
+        width:  percentage($iteration/$grid-sizes);
+      }
+    $iteration: $iteration + 1;
+  }
+}
+
+// > 1200>
+$iteration : 1 ;
+@include xldesktop{
+     @while $iteration <= $grid-sizes {
+    .xl-#{$iteration} {
+        width:  percentage($iteration/$grid-sizes);
+      }
+    $iteration: $iteration + 1;
+  }
+}
+
+
+
+
+//===============================================================================================================================
+//===============================================================================================================================
+// EXtend
+//===============================================================================================================================
+//===============================================================================================================================
+
+%cf {&:after{content:"";display:table;clear:both}}
+%center-block {display:block;margin-left:auto;margin-right:auto}
+%show {display:block}
+%hide {display:none}
+%hide-txt {font-size:0;line-height:0;color:transparent;text-shadow:none;background-color:transparent;border:0}
+%no-phone{
+    @include smartphone {
+       display: none;
+    }
+}
+%no-mobile{
+    display: none;
+}
+
+
+
+
+

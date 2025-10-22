@@ -1,0 +1,56 @@
+//color
+//--------------------------------------------------
+$first: #EBEBEB;
+$second:#538f45;
+$third: #3F4545;
+$fourth:#00AF96;
+$fifth: #7DAF23;
+$sixth: #5A5A55;
+$black: #6D6D6D;
+$blue:#00AF96;
+$orange:#EBA12D;
+$jaune:#F9EA39;
+$magenta:#E23192;
+
+$green:$second;
+$grey:$third;
+
+
+$colors:#A090FF,#838FE8,#9CC2FF,#82C4E8,#8FF5FF;
+// SIZES
+// --------------------------------------------------
+//  Jusqu’à 479px : smartphone en portrait
+//  De 480px à 959px : smartphone en paysage, tablette en portrait et petite tablette en paysage
+//  De 960px à 1280px : tablette en paysage, écran d’ordinateur de taille petite et moyenne
+//  1281px et au delà : grand écran d’ordinateur (21″ et + en plein écran )
+$smartphone-width: 480px;
+$tabportrait-width: 768px;
+$tablet-width: 1024px;
+$desktop-width: 1280px;
+$desktop-xl-width: 1400px;
+$desktop-large-width:1920px;
+
+
+$margin-simple:15px;
+$margin-bloc:20px;
+// Font size
+// --------------------------------------------------
+$base-font-size : .9rem;
+$h1-size : 1.5rem;
+$h2-size : 1.4rem;
+$h3-size : 1.2rem;
+
+$line-height : 1rem;
+$h1-line-height : 1.5rem;
+$h2-line-height : 1.4rem;
+$h3-line-height : 1.2rem;
+
+/* $base-font-size-xs : 7vw;
+$h1-size-xs : 16vw;
+$h2-size-xs : 14vw;
+$h3-size-xs : 12vw;
+
+$line-height-xs : 7vw;
+$h1-line-height-xs : 16vw;
+$h2-line-height-xs :  14vw;
+$h3-line-height-xs : 12vw; */

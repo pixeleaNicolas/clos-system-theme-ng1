@@ -1,0 +1,113 @@
+// =============================================================================
+// String Replace
+// =============================================================================
+
+@function str-replace($string, $search, $replace: "") {
+  $index: str-index($string, $search);
+
+  @if $index {
+    @return str-slice($string, 1, $index - 1) + $replace + str-replace(str-slice($string, $index + str-length($search)), $search, $replace);
+  }
+
+  @return $string;
+}
+
+// =============================================================================
+// Font Face
+// =============================================================================
+
+@mixin font-face($name, $path, $weight: null, $style: null, $exts: eot woff2 woff ttf svg) {
+  $src: null;
+
+  $extmods: (
+    eot: "?",
+    svg: "#" + str-replace($name, " ", "_")
+  );
+
+  $formats: (
+    otf: "opentype",
+    ttf: "truetype"
+  );
+
+  @each $ext in $exts {
+    $extmod: if(map-has-key($extmods, $ext), $ext + map-get($extmods, $ext), $ext);
+    $format: if(map-has-key($formats, $ext), map-get($formats, $ext), $ext);
+    $src: append($src, url(quote($path + "." + $extmod)) format(quote($format)), comma);
+  }
+
+  @font-face {
+    font-family: quote($name);
+    font-style: $style;
+    font-weight: $weight;
+    src: $src;
+  }
+}
+// -----------------------------------------------------------------------------
+// Ionicons
+// -----------------------------------------------------------------------------
+@mixin fontface($font-name, $font-family:"", $font-style: normal, $font-weight: normal) {
+    $filepath: "./assets/fonts/" + $font-name;
+    @font-face {
+        @if $font-family != "" {
+            font-family: "#{$font-name}", #{$font-family};
+        }
+        @else {
+            font-family: "#{$font-name}";
+        }
+        src: url($filepath + ".eot");
+        src: url($filepath + ".eot?#iefix") format('embedded-opentype'),
+             url($filepath + ".woff") format('woff'),
+             url($filepath + ".ttf")  format('truetype'),
+             url($filepath + ".svg#" + $font-name + "") format('svg');
+        font-style: $font-style;
+        font-weight: $font-weight;
+    }
+}
+
+@include fontface('Ionicons');
+
+@mixin box-shadow( $shadow1, $shadow2:false, $shadow3:false, $shadow4:false, $shadow5:false, $shadow6:false, $shadow7:false, $shadow8:false, $shadow9:false ) {
+$params: $shadow1;
+@if $shadow2 { $params: $shadow1, $shadow2; }
+@if $shadow3 != false { $params: $shadow1, $shadow2, $shadow3; }
+@if $shadow4 != false { $params: $shadow1, $shadow2, $shadow3, $shadow4; }
+@if $shadow5 != false { $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5; }
+@if $shadow6 != false { $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6; }
+@if $shadow7 != false { $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6, $shadow7}
+@if $shadow8 != false { $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6, $shadow7, $shadow8 }
+@if $shadow9 != false { $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6, $shadow7, $shadow8, $shadow9 }
+
+-webkit-box-shadow: $params;
+   -moz-box-shadow: $params;
+        box-shadow: $params;
+}
+%shadow{
+  @include box-shadow( 4px 4px 4px rgba($black, .25) );
+
+}
+%shadow3{
+  @include box-shadow( -4px 4px 4px rgba(white,.25) );
+
+}
+%shadow2{
+  @include box-shadow( 0px 4px 4px rgba($black, .25) );
+
+}
+
+@mixin linearGradient($top, $bottom){
+    background: $top; /* Old browsers */
+    background: -moz-linear-gradient(left  right,  $top 0%, $bottom 100%); /* FF3.6+ */
+    background: -webkit-gradient(linear, left right, left bottom, color-stop(0%,$top), color-stop(100%,$bottom)); /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(right,  $top 0%,$bottom 100%); /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(left  right,  $top 0%,$bottom 100%); /* Opera 11.10+ */
+    background: -ms-linear-gradient(left right,  $top 0%,$bottom 100%); /* IE10+ */
+    background: linear-gradient(left right,  $top 0%,$bottom 100%); /* W3C */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#000000',GradientType=0 ); /* IE6-9 */
+}
+@mixin transition($args...) {
+  -webkit-transition: $args;
+  -moz-transition: $args;
+  -ms-transition: $args;
+  -o-transition: $args;
+  transition: $args;
+}

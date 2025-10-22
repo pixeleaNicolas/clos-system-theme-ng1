@@ -1,0 +1,66 @@
+.toggle-menu{
+	position: fixed;
+	left: 0;
+	top: 0;
+	height: 60px;
+	width: 60px;
+	text-align: center;
+z-index: 1000;
+	line-height: 60px;
+	font-size: 50px;
+	color: $grey;
+	//border-right:1px solid rgba($grey,.7);
+	background: rgba(white,1);
+	cursor:pointer;
+	@extend %shadow;
+	.ion-ios-close-empty{display: none;}
+	&:hover{
+		background: $green;
+		color:white;
+	}
+}
+
+.menu-mobile{
+	display: none;
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+	bottom: 0;
+	background: $black;
+	z-index: 1000;
+	ul{
+		right: 0;
+		left: 0;
+		position: absolute;top: 50%;
+		transform: translateY(-50%);
+		li{}
+	}
+	a{
+		font-weight: 100;
+
+		&:hover{
+			background: $first;
+			color:$fourth;
+		}
+		display: block;
+		font-size: 1.6rem; text-align: center;
+		padding: 10px;
+		color:white;
+	}
+	.menuopen &{
+		display: block;
+	}
+	.toggle-menu{
+
+		z-index: 100;
+		color:white;
+		left: auto;
+		right: 0;
+		>span{
+			&.ion-ios-close-empty{	display: block;@extend %shadow3;}
+			&.ion-navicon{display: none;}
+			background: black;
+		}
+	}
+}

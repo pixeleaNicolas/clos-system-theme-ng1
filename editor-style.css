@@ -1,0 +1,169 @@
+ h1,  h2,  h3,  h4,  h5 {
+  font-family: 'Playfair Display', serif;
+}
+
+ * {
+  font-family: 'Open Sans', sans-serif;
+}
+
+@font-face {
+  font-family: "Ionicons";
+  src: url("./assets/fonts/Ionicons.eot");
+  src: url("./assets/fonts/Ionicons.eot?#iefix") format("embedded-opentype"), url("./fonts/Ionicons.woff") format("woff"), url("./fonts/Ionicons.ttf") format("truetype"), url("./fonts/Ionicons.svg#Ionicons") format("svg");
+  font-style: normal;
+  font-weight: normal;
+}
+
+span[class^="ion-"]:before,  ul li:before,  blockquote:before {
+  display: inline-block;
+  font-family: "Ionicons";
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  text-rendering: auto;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+ blockquote:after {
+  display: inline-block;
+  font-family: "Ionicons";
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  text-rendering: auto;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h4 {
+  display: none !important;
+}
+
+div[class^="bloc-"] {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+ {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+ h1,  h2,  h3,  h4,  h5 {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+ h1 {
+  font-size: 2.4rem;
+  line-height: 2.6rem;
+}
+
+ h2 {
+  font-size: 2rem;
+  line-height: 2.2rem;
+}
+
+ h3,  h4,  h5 {
+  font-size: 1.7rem;
+  line-height: 2rem;
+}
+
+ p,  ul,  ol {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  line-height: 1rem;
+}
+
+ p + ul > li:before {
+  content: "";
+  margin-right: 10px;
+  color: #00AF96;
+}
+
+ p > a {
+  color: #00AF96;
+  text-decoration: underline;
+}
+
+ ol > li {
+  list-style-position: inside;
+}
+
+ ol > li > ul,  ul > li > ul {
+  margin: 0;
+}
+
+ ul li {
+  padding: 0;
+  margin: 5px 0;
+}
+
+ ul li:before {
+  margin-right: 10px;
+  content: "";
+  color: #00AF96;
+}
+
+ img {
+  margin: 40px auto;
+  display: block;
+}
+
+@media (min-width: 970px) {
+   img {
+    margin: 10px auto;
+  }
+}
+
+@media (min-width: 970px) {
+   img.alignleft {
+    display: block;
+    float: left;
+    margin-right: 40px;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+}
+
+@media (min-width: 970px) {
+   img.alignright {
+    display: block;
+    float: right;
+    margin-left: 40px;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+}
+
+ blockquote {
+  padding: 5px 20px;
+  position: relative;
+}
+
+ blockquote:before {
+  position: absolute;
+  content: "";
+  left: 2px;
+  top: 0;
+  color: lightgrey;
+}
+
+ blockquote:after {
+  right: 2px;
+  bottom: 0;
+  position: absolute;
+  content: "";
+  color: lightgrey;
+  -webkit-transform: rotate(180deg);
+          transform: rotate(180deg);
+}
